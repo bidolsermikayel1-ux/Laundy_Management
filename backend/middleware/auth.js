@@ -1,5 +1,15 @@
+
 const jwt = require("jsonwebtoken");
 const db = require("../config/db");
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    path: "/"
+};
 
 const authenticate = async (req, res, next) => {
     try {
@@ -20,12 +30,7 @@ const authenticate = async (req, res, next) => {
         );
 
         if (!users.length || users[0].status !== "Active") {
-            res.clearCookie("laundryos_token", {
-                httpOnly: true,
-                secure: process.env.NODE_ENV === "production",
-                sameSite: "lax",
-                path: "/"
-            });
+            res.clearCookie("laundryos_token", cookieOptions);
 
             return res.status(401).json({ message: "Your account is inactive or unavailable." });
         }
