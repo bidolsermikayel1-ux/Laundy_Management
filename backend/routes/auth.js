@@ -5,7 +5,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const db = require("../config/db");
 
-const isProduction = process.env.NODE_ENV === "production";
+const isProduction = process.env.NODE_ENV === "production" || process.env.RENDER === "true";
 
 const cookieOptions = {
     httpOnly: true,
@@ -91,13 +91,7 @@ router.get("/me", async (req, res) => {
         );
 
         if (!users.length || users[0].status !== "Active") {
-            res.clearCookie("laundryos_token", {
-                httpOnly: true,
-                secure: isProduction,
-                sameSite: isProduction ? "none" : "lax",
-                path: "/"
-            });
-
+            res.clearCookie("laundryos_token", cookieOptions);
             return res.status(401).json({ message: "Account is inactive or unavailable." });
         }
 
@@ -117,13 +111,7 @@ router.get("/me", async (req, res) => {
 });
 
 router.post("/logout", (req, res) => {
-    res.clearCookie("laundryos_token", {
-        httpOnly: true,
-        secure: isProduction,
-        sameSite: isProduction ? "none" : "lax",
-        path: "/"
-    });
-
+    res.clearCookie("laundryos_token", cookieOptions);
     res.json({ message: "Logged out successfully." });
 });
 
