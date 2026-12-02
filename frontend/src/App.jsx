@@ -465,6 +465,123 @@ function App() {
     return { total, paid, balance, status }
   }
 
+  const printOrderReceipt = order => {
+    const summary = getOrderPaymentSummary(order)
+    const orderPayments = payments.filter(payment =>
+      Number(payment.order_id ?? payment.laundry_order_id) === Number(order.id)
+    )
+
+    const escapeHtml = value =>
+      String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[character])
+
+    const paymentRows = orderPayments.length
+      ? orderPayments.map(payment => `
+          <tr>
+            <td>${escapeHtml(payment.payment_method || 'Payment')}</td>
+            <td>${escapeHtml(formatDate(payment.payment_date || payment.paid_at))}</td>
+            <td class="amount">${money(payment.amount)}</td>
+          </tr>
+        `).join('')
+      : '<tr><td colspan="3" class="muted">No payments recorded</td></tr>'
+
+    const weight = Number(order.weight || 0)
+    const total = Number(order.total_amount || 0)
+    const pricePerKg = weight > 0 ? total / weight : 0
+    const receiptWindow = window.open('', '_blank', 'width=720,height=850')
+
+    if (!receiptWindow) {
+      setError('Please allow pop-ups to print the receipt.')
+      return
+    }
+
+    receiptWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>LaundryOS Receipt #${escapeHtml(order.id)}</title>
+          <style>
+            * { box-sizing: border-box; }
+            body { margin: 0; padding: 32px; color: #172033; font-family: Arial, sans-serif; background: #fff; }
+            .receipt { max-width: 620px; margin: 0 auto; }
+            .brand { text-align: center; padding-bottom: 22px; border-bottom: 2px solid #172033; }
+            .brand-mark { width: 42px; height: 42px; margin: 0 auto 8px; display: grid; place-items: center; border-radius: 12px; background: #172033; color: white; font-size: 24px; font-weight: 800; }
+            h1 { margin: 0; font-size: 25px; letter-spacing: 1px; }
+            .subtitle { margin-top: 5px; color: #64748b; font-size: 11px; letter-spacing: 2px; }
+            .receipt-title { margin: 24px 0 5px; text-align: center; font-size: 18px; font-weight: 700; }
+            .receipt-number { text-align: center; color: #64748b; font-size: 13px; }
+            .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+            .meta div { padding: 10px 12px; background: #f4f6f9; border-radius: 8px; }
+            .label { display: block; margin-bottom: 5px; color: #64748b; font-size: 10px; text-transform: uppercase; letter-spacing: .8px; }
+            .value { font-size: 13px; font-weight: 700; }
+            table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+            th { padding: 10px 8px; color: #64748b; background: #f4f6f9; font-size: 10px; text-align: left; text-transform: uppercase; }
+            td { padding: 11px 8px; border-bottom: 1px solid #e5e9ef; font-size: 13px; }
+            .amount { text-align: right; white-space: nowrap; }
+            .muted { color: #64748b; text-align: center; }
+            .totals { width: 100%; margin-top: 20px; }
+            .totals div { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; }
+            .totals .grand { margin-top: 6px; padding-top: 14px; border-top: 2px solid #172033; font-size: 19px; font-weight: 800; }
+            .balance { color: #b45309; font-weight: 700; }
+            .status { display: inline-block; margin-top: 16px; padding: 7px 12px; border-radius: 20px; background: #eef2ff; color: #3730a3; font-size: 12px; font-weight: 700; }
+            .footer { margin-top: 32px; padding-top: 18px; border-top: 1px dashed #cbd5e1; text-align: center; color: #64748b; font-size: 12px; line-height: 1.7; }
+            .print-button { display: block; margin: 24px auto 0; padding: 11px 22px; border: 0; border-radius: 8px; background: #172033; color: white; font-weight: 700; cursor: pointer; }
+            @media print { body { padding: 0; } .print-button { display: none; } }
+          </style>
+        </head>
+        <body>
+          <main class="receipt">
+            <header class="brand">
+              <div class="brand-mark">L</div>
+              <h1>LaundryOS</h1>
+              <div class="subtitle">LAUNDRY MANAGEMENT SYSTEM</div>
+            </header>
+            <div class="receipt-title">OFFICIAL RECEIPT</div>
+            <div class="receipt-number">Receipt #${escapeHtml(order.id)}</div>
+            <section class="meta">
+              <div><span class="label">Customer</span><span class="value">${escapeHtml(order.customer_name)}</span></div>
+              <div><span class="label">Phone Number</span><span class="value">${escapeHtml(order.customer_phone || order.phone || '—')}</span></div>
+              <div><span class="label">Order Date</span><span class="value">${escapeHtml(formatDate(order.order_date))}</span></div>
+              <div><span class="label">Order Status</span><span class="value">${escapeHtml(order.status || '—')}</span></div>
+            </section>
+            <table>
+              <thead><tr><th>Service Description</th><th>Weight</th><th class="amount">Unit Price</th><th class="amount">Amount</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>${escapeHtml(order.service_name || 'Laundry Service')}</td>
+                  <td>${weight.toFixed(2)} kg</td>
+                  <td class="amount">${money(pricePerKg)}/kg</td>
+                  <td class="amount">${money(total)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>Payment Details</h3>
+            <table>
+              <thead><tr><th>Method</th><th>Date</th><th class="amount">Amount</th></tr></thead>
+              <tbody>${paymentRows}</tbody>
+            </table>
+            <section class="totals">
+              <div><span>Total Amount</span><strong>${money(summary.total)}</strong></div>
+              <div><span>Total Paid</span><strong>${money(summary.paid)}</strong></div>
+              <div class="grand"><span>Remaining Balance</span><span class="balance">${money(summary.balance)}</span></div>
+            </section>
+            <div class="status">Payment Status: ${escapeHtml(summary.status)}</div>
+            <footer class="footer">Thank you for choosing LaundryOS!<br>Please keep this receipt for your records.</footer>
+            <button class="print-button" onclick="window.print()">Print Receipt</button>
+          </main>
+        </body>
+      </html>
+    `)
+    receiptWindow.document.close()
+    receiptWindow.focus()
+  }
+
   const openPaymentForm = () => {
     setPaymentForm({
       order_id: '',
@@ -1241,6 +1358,7 @@ function App() {
                 orders={filteredOrders}
                 loading={ordersLoading}
                 onStatusChange={updateOrderStatus}
+                onPrint={printOrderReceipt}
               />
             </div>
           </section>
@@ -1769,7 +1887,7 @@ function CustomerTable({ customers, loading, onEdit, onDelete }) {
   )
 }
 
-function OrderTable({ orders, loading, onStatusChange }) {
+function OrderTable({ orders, loading, onStatusChange, onPrint }) {
   const [statusDrafts, setStatusDrafts] = useState({})
 
   if (loading) return <div className="empty-state">Loading orders...</div>
@@ -1791,6 +1909,7 @@ function OrderTable({ orders, loading, onStatusChange }) {
             <th>TOTAL</th>
             <th>STATUS</th>
             <th>DATE</th>
+            <th>RECEIPT</th>
           </tr>
         </thead>
         <tbody>
@@ -1839,6 +1958,15 @@ function OrderTable({ orders, loading, onStatusChange }) {
                   </div>
                 </td>
                 <td>{formatDate(order.order_date)}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="small-button receipt-action"
+                    onClick={() => onPrint(order)}
+                  >
+                    Print Receipt
+                  </button>
+                </td>
               </tr>
             )
           })}
