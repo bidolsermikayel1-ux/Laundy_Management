@@ -1,0 +1,294 @@
+
+.management-page {
+    width: 100%;
+    color: #e8eef8;
+    padding: 28px;
+    box-sizing: border-box;
+}
+
+.management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.management-heading h1 {
+    margin: 8px 0;
+    font-size: 28px;
+    color: #f5f8ff;
+}
+
+.management-heading p {
+    color: #91a0b7;
+    margin: 0;
+}
+
+.management-eyebrow {
+    color: #28c7d9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.management-panel {
+    background: #111d30;
+    border: 1px solid #263750;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.management-panel h2 {
+    color: #f3f7ff;
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.management-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.management-form label,
+.management-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #aab8cc;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.management-form input,
+.management-form select,
+.management-filters input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #344761;
+    border-radius: 8px;
+    background: #0b1525;
+    color: #edf5ff;
+    outline: none;
+    font: inherit;
+}
+
+.management-form input:focus,
+.management-form select:focus,
+.management-filters input:focus {
+    border-color: #20bfd1;
+    box-shadow: 0 0 0 3px rgba(32, 191, 209, 0.1);
+}
+
+.management-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+
+.management-button {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 11px 16px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.management-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.management-button.primary {
+    background: #16b8ca;
+    color: #071522;
+}
+
+.management-button.secondary {
+    background: #1c2b41;
+    border-color: #354861;
+    color: #dce8f7;
+}
+
+.management-button.danger {
+    background: #492432;
+    border-color: #713348;
+    color: #ffb7c6;
+}
+
+.management-button.small {
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+.management-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+}
+
+.management-table th {
+    text-align: left;
+    color: #8295ae;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 13px 12px;
+    border-bottom: 1px solid #293a52;
+    white-space: nowrap;
+}
+
+.management-table td {
+    padding: 14px 12px;
+    color: #dce6f4;
+    font-size: 12px;
+    border-bottom: 1px solid #223149;
+}
+
+.management-table tbody tr:hover {
+    background: rgba(42, 65, 92, 0.25);
+}
+
+.management-empty {
+    text-align: center;
+    color: #8295ae !important;
+    padding: 30px !important;
+}
+
+.management-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.management-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    background: #27364a;
+    color: #dce8f7;
+}
+
+.management-status.paid,
+.management-status.active {
+    background: #153d36;
+    color: #69e3b1;
+}
+
+.management-status.partial {
+    background: #47391d;
+    color: #f5cf79;
+}
+
+.management-status.unpaid,
+.management-status.inactive {
+    background: #472530;
+    color: #ff9daf;
+}
+
+.management-alert {
+    padding: 13px 16px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.management-alert.error {
+    background: #48242c;
+    border: 1px solid #813c4c;
+    color: #ffc1cb;
+}
+
+.management-alert.success {
+    background: #163b34;
+    border: 1px solid #286b59;
+    color: #8aebc3;
+}
+
+.management-loading {
+    color: #91a0b7;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.management-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.management-stat {
+    background: #111d30;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.management-stat span {
+    display: block;
+    color: #91a0b7;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.management-stat strong {
+    color: #27c7d8;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.management-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.management-filters label {
+    min-width: 160px;
+}
+
+@media (max-width: 900px) {
+    .management-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .management-page {
+        padding: 16px;
+    }
+
+    .management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .management-form {
+        grid-template-columns: 1fr;
+    }
+
+    .management-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .management-panel {
+        padding: 16px;
+    }
+}
