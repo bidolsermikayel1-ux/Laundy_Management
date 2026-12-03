@@ -505,7 +505,7 @@ function App() {
       <html>
         <head>
           <meta charset="UTF-8">
-          <title>LaundryOS Receipt #${escapeHtml(order.id)}</title>
+          <title>RNG Laundry Receipt #${escapeHtml(order.id)}</title>
           <style>
             * { box-sizing: border-box; }
             body { margin: 0; padding: 32px; color: #172033; font-family: Arial, sans-serif; background: #fff; }
@@ -538,8 +538,8 @@ function App() {
         <body>
           <main class="receipt">
             <header class="brand">
-              <div class="brand-mark">L</div>
-              <h1>LaundryOS</h1>
+              <div class="brand-mark">R</div>
+              <h1>RNG Laundry</h1>
               <div class="subtitle">LAUNDRY MANAGEMENT SYSTEM</div>
             </header>
             <div class="receipt-title">OFFICIAL RECEIPT</div>
@@ -572,7 +572,7 @@ function App() {
               <div class="grand"><span>Remaining Balance</span><span class="balance">${money(summary.balance)}</span></div>
             </section>
             <div class="status">Payment Status: ${escapeHtml(summary.status)}</div>
-            <footer class="footer">Thank you for choosing LaundryOS!<br>Please keep this receipt for your records.</footer>
+            <footer class="footer">Thank you for choosing RNG Laundry!<br>Please keep this receipt for your records.</footer>
             <button class="print-button" onclick="window.print()">Print Receipt</button>
           </main>
         </body>
@@ -921,7 +921,7 @@ function App() {
     )
 
     link.href = url
-    link.download = 'laundryos-report.csv'
+    link.download = 'rng-laundry-report.csv'
     link.click()
     URL.revokeObjectURL(url)
   }
@@ -930,8 +930,8 @@ function App() {
     return (
       <div className="auth-screen">
         <div className="auth-loading">
-          <div className="auth-logo">L</div>
-          <h2>LaundryOS</h2>
+          <div className="auth-logo">R</div>
+          <h2>RNG Laundry</h2>
           <p>Verifying your session...</p>
           <div className="auth-loader" />
         </div>
@@ -947,9 +947,9 @@ function App() {
 
         <div className="auth-card">
           <div className="auth-brand">
-            <div className="auth-logo">L</div>
+            <div className="auth-logo">R</div>
             <div>
-              <h1>LaundryOS</h1>
+              <h1>RNG Laundry</h1>
               <span>LAUNDRY MANAGEMENT SYSTEM</span>
             </div>
           </div>
@@ -957,7 +957,7 @@ function App() {
           <div className="auth-heading">
             <span className="eyebrow">SECURE ACCESS</span>
             <h2>Welcome back</h2>
-            <p>Sign in to access your LaundryOS workspace.</p>
+            <p>Sign in to access your RNG Laundry workspace.</p>
           </div>
 
           {error && (
@@ -1021,7 +1021,7 @@ function App() {
         </div>
 
         <div className="auth-bottom-text">
-          LAUNDRYOS MANAGEMENT SYSTEM · SECURE WORKSPACE
+          RNG LAUNDRY MANAGEMENT SYSTEM · SECURE WORKSPACE
         </div>
       </div>
     )
@@ -1035,9 +1035,9 @@ function App() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-icon">L</div>
+          <div className="brand-icon">R</div>
           <div>
-            <h2>LaundryOS</h2>
+            <h2>RNG Laundry</h2>
             <span>MANAGEMENT SYSTEM</span>
           </div>
         </div>
@@ -1090,7 +1090,7 @@ function App() {
         <header className="topbar">
           <div>
             <div className="breadcrumb">
-              LaundryOS <span>/</span> {page}
+              RNG Laundry <span>/</span> {page}
             </div>
             <h1>{page}</h1>
           </div>
